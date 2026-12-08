@@ -72,7 +72,7 @@ public class TravelBagCompatibilityTests {
     public void updateCheckerUsesRawSnapshotIdAndCompatibleReleases(GameTestHelper helper) throws Exception {
         var current = ModrinthUpdateChecker.class.getDeclaredMethod("currentMinecraftVersion");
         current.setAccessible(true);
-        helper.assertTrue("26.4-pre-2".equals(current.invoke(null)), "Modrinth requires the raw Minecraft pre-release ID");
+        helper.assertTrue("26.4".equals(current.invoke(null)), "Modrinth requires the raw Minecraft release ID");
         var extract = ModrinthUpdateChecker.class.getDeclaredMethod("extractLatestVersion", String.class, String.class);
         extract.setAccessible(true);
         String incompatible = """
